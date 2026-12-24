@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketAgent</string>
+    <string name="accessibility_service_label">PocketAgent Device Control</string>
+    <string name="accessibility_service_description">Allows PocketAgent to read visible screen text, tap UI buttons by label, type into focused fields, perform swipe gestures, and navigate Home, Back, or Recents at your request.</string>
+    <string name="orb_channel_name">Live Call Voice Orb</string>
+    <string name="orb_channel_description">Keeps continuous voice listening and the floating overlay orb active during a Live Call.</string>
+</resources>
