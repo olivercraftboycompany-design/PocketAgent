@@ -3,7 +3,7 @@ name: Unpack Project
 on:
   push:
     paths:
-      - pocket_agent_src.zip
+      - pocket_agent_bundle.json
   workflow_dispatch:
 
 permissions:
@@ -16,10 +16,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Unpack project zip into repository
+      - name: Unpack JSON project bundle into repository
         run: |
-          unzip -o pocket_agent_src.zip -d .
-          rm -f pocket_agent_src.zip
+          python3 - << 'EOF'
+          import json, os
+          with open("pocket_agent_bundle.json", "r", encoding="utf-8") as f:
+              files = json.load(f)
+          for rel_path, content in files.items():
+              parent = os.path.dirname(rel_path)
+              if parent:
+                  os.makedirs(parent, exist_ok=True)
+              with open(rel_path, "w", encoding="utf-8") as out:
+                  out.write(content)
+          print(f"Unpacked {len(files)} files")
+          EOF
+          rm -f pocket_agent_bundle.json
           rm -f .github/workflows/unpack-and-build.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
